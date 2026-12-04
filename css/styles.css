@@ -810,6 +810,65 @@ code,
     font-size: 0.98rem;
 }
 
+/* Optional metrics line: only add the <ul> when a project has numbers worth showing.
+   Always one row. When space runs out the label ellipsizes but the number never does;
+   the title attribute carries the full text for hover.
+   <li title="monthly users: 1,204"><span>monthly users</span><b>1.2k</b></li> */
+.project__stats {
+    display: flex;
+    gap: 1.1rem;
+    list-style: none;
+    padding: 0.6rem 0 0;
+    margin: 0 0 0.9rem;
+    border-top: 1px dashed var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.project__stats:empty {
+    display: none;
+}
+
+.project__stats li {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.project__stats span {
+    min-width: 2ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.project__stats span::after {
+    content: ":";
+}
+
+.project__stats b {
+    flex-shrink: 0;
+    margin-left: 0.4em;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* Status pill next to a project title, e.g. "beta" */
+.badge {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.1rem 0.5rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--accent);
+    vertical-align: 0.25em;
+}
+
 .project__link {
     margin-top: auto;
     font-family: var(--font-mono);
